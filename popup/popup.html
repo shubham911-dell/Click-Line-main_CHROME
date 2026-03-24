@@ -1,0 +1,212 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Click-Line Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-container">
+
+    <!-- ═══ HEADER ═══ -->
+    <header class="popup-header">
+      <div class="header-brand">
+        <div class="header-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M7 8H17M7 12H17M7 16H13M3 20H21C21.5523 20 22 19.5523 22 19V5C22 4.44772 21.5523 4 21 4H3C2.44772 4 2 4.44772 2 5V19C2 19.5523 2.44772 20 3 20Z" stroke="url(#hgrad)" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="hgrad" x1="2" y1="4" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6C63FF"/>
+                <stop offset="1" stop-color="#3B82F6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1>Click-Line</h1>
+          <p class="tagline">Smart text selection &amp; navigation toolkit</p>
+        </div>
+      </div>
+      <!-- Master toggle -->
+      <div class="master-toggle" title="Turn the entire extension on or off">
+        <label class="switch">
+          <input type="checkbox" id="toggleEnabled">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- ═══ SCROLLABLE CONTENT ═══ -->
+    <div class="popup-body">
+
+      <!-- ── SECTION: Selection & Clipboard ── -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-icon">✦</span>
+          <h2>Selection &amp; Clipboard</h2>
+        </div>
+
+        <!-- Word Characters -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="wordChars">Word Characters</label>
+            <p class="desc">Regex pattern that defines which characters are part of a "word". When you drag to select, the extension snaps to the nearest word boundaries using this pattern. Default: letters, digits, hyphens.</p>
+          </div>
+          <input type="text" id="wordChars" class="input-field" placeholder="\\w\\-" spellcheck="false" />
+        </div>
+
+        <!-- Highlight Color -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="colorPicker">Highlight Color</label>
+            <p class="desc">The color used to highlight your multi-selections on the page. Pick any color — it appears as a translucent overlay so text stays readable.</p>
+          </div>
+          <div class="color-wrapper">
+            <input type="color" id="colorPicker" value="#ffeb3b" />
+            <span class="color-label" id="colorLabel">#ffeb3b</span>
+          </div>
+        </div>
+
+        <!-- Copy Separator -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="separator">Copy Separator</label>
+            <p class="desc">When you select multiple text fragments (Ctrl+Drag) and copy them, this character is placed between each fragment in the clipboard.</p>
+          </div>
+          <select id="separator" class="select-field">
+            <option value="\\n">Newline ↵</option>
+            <option value=" ">Space</option>
+            <option value=" • ">Bullet ( • )</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- ── SECTION: Smart Features ── -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-icon">⚡</span>
+          <h2>Smart Features</h2>
+        </div>
+
+        <!-- Alt+Drag Link Copy -->
+        <div class="setting-row toggle-row">
+          <div class="setting-info">
+            <span class="toggle-title">Alt+Drag Link Copy</span>
+            <p class="desc">Hold <kbd>Alt</kbd> and drag across a hyperlink to instantly copy its URL to your clipboard. A toast notification confirms the copy.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="altDragEnabled">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Multi-Selection Mode -->
+        <div class="setting-row toggle-row">
+          <div class="setting-info">
+            <span class="toggle-title">Multi-Selection Mode</span>
+            <p class="desc">Hold <kbd>Ctrl</kbd> and drag to select multiple text fragments. All selections are highlighted and can be copied together with <kbd>Ctrl+C</kbd>. Supports undo/redo and lock mode.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="multiSelectEnabled">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Mouse Gesture Navigation -->
+        <div class="setting-row toggle-row">
+          <div class="setting-info">
+            <span class="toggle-title">Mouse Gesture Navigation</span>
+            <p class="desc">Navigate with mouse buttons:<br>
+              <span class="gesture-hint">🔙 Hold <b>Right</b> + Click <b>Left</b> → Go Back</span><br>
+              <span class="gesture-hint">🔜 Hold <b>Left</b> + Click <b>Right</b> → Go Forward</span><br>
+              <span class="gesture-hint">🔍 Hold <b>Right</b> + <b>Scroll</b> → Zoom In/Out</span><br>
+              Double right-click to restore the normal context menu.
+            </p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="chordNavEnabled">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ── SECTION: Chat Enter Override ── -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-icon">💬</span>
+          <h2>Chat Enter Behavior</h2>
+        </div>
+
+        <div class="setting-row toggle-row">
+          <div class="setting-info">
+            <span class="toggle-title">Enable Enter Override</span>
+            <p class="desc">Swaps Enter and Shift+Enter in chat apps: <b>Enter</b> = new line, <b>Shift+Enter</b> = send message. Works on ChatGPT and other chat platforms. Turning ON enables globally; turning OFF disables for this page only.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enterEnabled">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Global Mode -->
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="enterMode">Global Mode</label>
+            <p class="desc"><b>Auto</b>: only activates on sites that use Enter to send (like ChatGPT). <b>Force</b>: applies on every page except code editors.</p>
+          </div>
+          <select id="enterMode" class="select-field">
+            <option value="auto">Auto (smart detection)</option>
+            <option value="force">Force ON (everywhere)</option>
+          </select>
+        </div>
+
+        <!-- Current Site Rule -->
+        <div class="setting-row rule-row">
+          <div class="rule-header">
+            <span class="rule-label">Current Site</span>
+            <span class="rule-domain" id="currentDomain">—</span>
+          </div>
+          <select id="siteRule" class="select-field select-small">
+            <option value="follow">Follow global</option>
+            <option value="on">Force ON for this site</option>
+            <option value="off">Force OFF for this site</option>
+          </select>
+        </div>
+
+        <!-- Current Page Rule -->
+        <div class="setting-row rule-row">
+          <div class="rule-header">
+            <span class="rule-label">Current Page</span>
+            <span class="rule-domain" id="currentPage">—</span>
+          </div>
+          <select id="pageRule" class="select-field select-small">
+            <option value="follow">Follow site / global</option>
+            <option value="on">Force ON for this page</option>
+            <option value="off">Force OFF for this page</option>
+          </select>
+        </div>
+      </section>
+
+    </div><!-- end popup-body -->
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="popup-footer">
+      <span>Click-Line v4.0.0</span>
+      <span class="dot">·</span>
+      <span>by Shubham Dhakal</span>
+    </footer>
+
+    <!-- ═══ SAVE TOAST ═══ -->
+    <div class="save-toast" id="saveToast">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="#34d399" stroke-width="2"/></svg>
+      <span>Settings saved</span>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

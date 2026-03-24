@@ -1,0 +1,64 @@
+Click-Line Version Changes
+===========================
+
+Version 4.0.0 (Latest)
+---------------------
+
+Major Update: Mouse Gesture Navigation + Zoom System
+
+New Features:
+- Added mouse chord navigation:
+  - Hold Right Click + Left Click → Navigate Back
+  - Hold Left Click + Right Click → Navigate Forward
+- Introduced intelligent context menu system:
+  - Context menu appears instantly during normal usage
+  - Gesture system activates only when navigation intent is detected
+- Added mouse wheel zoom:
+  - Hold Right Click + Scroll to zoom page
+  - Smooth zoom with strict scroll lock (no page movement)
+  - Visual zoom indicator (top-center HUD)
+
+Improvements:
+- Eliminated ghost navigation issues with strict validation logic
+- Improved interaction accuracy using movement radius and timing detection
+- Fully redesigned input handling system for stability across all websites
+
+---
+
+Version 3.7.1 (January 30, 2026)
+--------------------------------
+
+Bug Fix: Copy/Paste Extra Blank Lines
+
+Problem:
+When selecting text using Ctrl+click (multi-selection feature) and copying with Ctrl+C, pasted text contained extra blank lines.
+
+Fix:
+- Copy behavior now matches Chrome’s native behavior
+- No extra blank lines
+- Multi-selections are combined cleanly
+
+---
+
+Version 3.7.0
+-------------
+- Added floating popup with Copy, Cut, Search, Paste buttons
+- Popup stays visible during scrolling
+- Popup disappears when text is deselected
+
+---
+
+Version 3.5.0
+-------------
+- Added paste functionality
+- Enhanced support for code editors (Monaco, CodeMirror, Ace)
+
+---
+
+Version 3.0.0
+-------------
+- Multi-selection with Ctrl+drag
+- Word snapping
+- Highlight overlay
+- Undo/Redo (Ctrl+Z / Ctrl+Y)
+- Lock mode (Ctrl+Shift+L)
