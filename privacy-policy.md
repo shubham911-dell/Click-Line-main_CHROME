@@ -1,6 +1,6 @@
 # Privacy Policy — Click-Line
 
-Effective date: 2025-08-17  
+Effective date: 2026-03-24  
 Contact: 1theflow01@gmail.com
 
 Click-Line improves text selection, navigation, and interaction ergonomics. We do not collect, transmit, sell, or share personal data. All processing happens locally in your browser.
